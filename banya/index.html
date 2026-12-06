@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жар-Пар — русская баня и сауна, онлайн-запись | Алтай</title>
+<meta name="description" content="Русская баня на дровах, сауна, кедровая парная и чан под открытым небом. Онлайн-запись, реальные отзывы, выгодные программы. Горный Алтай, берег Катуни.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="На главную">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 3C11 3 5 9 5 18v7c0 6 5 10 15 10s15-4 15-10v-7C35 9 29 3 20 3Z" fill="#6b3a1f" stroke="#ff9d45" stroke-width="2"/>
+        <circle cx="20" cy="24" r="5" fill="#ff9d45"/>
+      </svg>
+      Жар-Пар
+    </a>
+    <nav aria-label="Основное меню">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#programs">Программы</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#gallery">Фото</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <a class="btn nav-cta" href="#booking">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero hero-banya" aria-label="Главный экран">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div>
+        <span class="hero-tag">🔥 Пар до 110° · кедр · берёзовые веники</span>
+        <h1>Русская баня <span class="accent-word">Жар-Пар</span></h1>
+        <p class="hero-sub">Настоящий жар на дровах, аромат кедра и берёзовый веник от опытного парильщика. После бани — чан с травами под открытым небом и тёплый чай. Всё уже готово — осталось только выбрать программу.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#booking">Записаться онлайн</a>
+          <a class="btn btn-outline" href="#prices">Смотреть программы</a>
+        </div>
+        <p class="hero-note">У нас: <strong>свой парильщик</strong> · <strong>баня на дровах</strong> · <strong>чан на берегу</strong></p>
+        <div class="stat-strip">
+          <div class="stat"><b>110°</b><span>жар в парной</span></div>
+          <div class="stat"><b>7 дней</b><span>работаем без выходных</span></div>
+          <div class="stat"><b>от 2500 ₽</b><span>за банную программу</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" aria-labelledby="programs-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Банные программы</span>
+        <h2 id="programs-title">Что выбрать</h2>
+        <p>Каждая программа — это полный цикл: парная, контраст, травяной чай и отдых. Парильщик подстроит жар и веник под вас.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card reveal">
+          <div class="tour-name">Классика</div>
+          <h3>2 часа</h3>
+          <p class="desc">Русская парная, берёзовый веник, таз с ледяной водой. Всё, что нужно для настоящего банного дня.</p>
+          <div class="price">2 500 ₽ <small>за компанию до 4 чел.</small></div>
+          <p class="tour-avail" data-avail="Классика — 2 часа"></p>
+          <ul>
+            <li>Парная на дровах</li>
+            <li>Берёзовый веник</li>
+            <li>Чайная комната</li>
+          </ul>
+          <a class="btn btn-outline" href="#booking" data-tour="Классика" data-duration="2 часа">Записаться</a>
+        </article>
+        <article class="price-card featured reveal">
+          <div class="tour-name">С чаном</div>
+          <h3>3 часа</h3>
+          <p class="desc">Парная + кедровый чан на берегу с травами и мёдом. Самый востребованный формат — берите на закате.</p>
+          <div class="price">4 500 ₽ <small>за компанию до 6 чел.</small></div>
+          <p class="tour-avail" data-avail="С чаном — 3 часа"></p>
+          <ul>
+            <li>Парная + чан с травами</li>
+            <li>Мёд и травяной чай</li>
+            <li>Банные простыни</li>
+            <li>Вид на Катунь</li>
+          </ul>
+          <a class="btn" href="#booking" data-tour="С чаном" data-duration="3 часа">Записаться</a>
+        </article>
+        <article class="price-card reveal">
+          <div class="tour-name">VIP-церемония</div>
+          <h3>4 часа</h3>
+          <p class="desc">Полная банная церемония с парениями, чайной паузой, чаном и ужином из кафе. Для особого случая.</p>
+          <div class="price">7 500 ₽ <small>за компанию до 6 чел.</small></div>
+          <p class="tour-avail" data-avail="VIP-церемония — 4 часа"></p>
+          <ul>
+            <li>Авторские парения</li>
+            <li>Чан + ужин из кафе</li>
+            <li>Личный парильщик</li>
+            <li>Фотосессия у чана</li>
+          </ul>
+          <a class="btn btn-outline" href="#booking" data-tour="VIP-церемония" data-duration="4 часа">Записаться</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="prices" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Фото</span>
+        <h2 id="gallery-title">Атмосфера Жар-Пара</h2>
+        <p>Настоящие фотографии дополним после съёмки. Пока — визуальные заглушки той самой атмосферы.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal"><span class="soon">Парная с кедром</span></div>
+        <div class="gallery-item reveal"><span class="soon">Чан на берегу Катуни</span></div>
+        <div class="gallery-item reveal"><span class="soon">Снопы веников</span></div>
+        <div class="gallery-item reveal"><span class="soon">Чайная комната</span></div>
+        <div class="gallery-item reveal"><span class="soon">Закат у чана</span></div>
+        <div class="gallery-item reveal"><span class="soon">Банные церемонии</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="prices" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Отзывы</span>
+        <h2 id="reviews-title">Что говорят гости</h2>
+        <p>Реальные впечатления тех, кто уже парился и грелся в чане. Попарились? Оставьте отзыв — опубликуем после проверки.</p>
+      </div>
+
+      <div class="reviews-carousel reveal" id="reviewsCarousel">
+        <div class="reviews-track" id="reviewsTrack">
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-name">Ирина</span>
+              <span class="review-route">С чаном — 3 часа</span>
+            </div>
+            <p class="review-text">Лучший банный день на Алтае! Жар отличный, веник душистый, а чан на закате — просто сказка.</p>
+          </article>
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-name">Дмитрий</span>
+              <span class="review-route">Классика — 2 часа</span>
+            </div>
+            <p class="review-text">Парильщик — профессионал. Всё чинно, по-русски, с толком. Вернёмся обязательно.</p>
+          </article>
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-name">Семья Пахомовых</span>
+              <span class="review-route">VIP-церемония — 4 часа</span>
+            </div>
+            <p class="review-text">Отдыхали всей семьёй — и жарко, и весело, и очень вкусно. Спасибо за заботу!</p>
+          </article>
+        </div>
+        <button class="carousel-btn carousel-prev" id="reviewsPrev" type="button" aria-label="Предыдущий отзыв">←</button>
+        <button class="carousel-btn carousel-next" id="reviewsNext" type="button" aria-label="Следующий отзыв">→</button>
+        <div class="carousel-dots" id="reviewsDots" role="tablist" aria-label="Выбор отзыва"></div>
+      </div>
+
+      <div class="review-form-wrap reveal">
+        <h3>Оставить отзыв</h3>
+        <form class="review-form" id="reviewForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="r-name">Ваше имя</label>
+              <input id="r-name" name="name" type="text" autocomplete="name" placeholder="Как вас зовут" required>
+              <div class="error-msg">Представьтесь, пожалуйста.</div>
+            </div>
+            <div class="field">
+              <label for="r-route">Программа</label>
+              <select id="r-route" name="route">
+                <option value="">Не выбрано</option>
+                <option value="Классика — 2 часа">Классика — 2 часа</option>
+                <option value="С чаном — 3 часа">С чаном — 3 часа</option>
+                <option value="VIP-церемония — 4 часа">VIP-церемония — 4 часа</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-text">Отзыв</label>
+            <textarea id="r-text" name="message" placeholder="Расскажите, как прошёл банный день…" required rows="4"></textarea>
+            <div class="error-msg">Напишите пару слов.</div>
+          </div>
+          <input type="checkbox" name="botcheck" class="botcheck" id="r-botcheck" tabindex="-1" autocomplete="off" aria-label="Не заполняйте это поле">
+          <div class="submit-row">
+            <button class="btn" type="submit">Отправить отзыв</button>
+          </div>
+          <div class="form-status" id="reviewStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">Частые вопросы</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>Сколько человек помещается в бане?</summary>
+          <div class="answer">Парная рассчитана на компанию до 6 человек. Одна бронь — это целая баня для вашей компании: посторонних не подсаживаем.</div>
+        </details>
+        <details class="reveal">
+          <summary>Что взять с собой?</summary>
+          <div class="answer">Только купальник/пластиковые тапочки, если привыкли. Полотенца, простыни, мыло, тапочки, веник и чай — всё уже включено в программу.</div>
+        </details>
+        <details class="reveal">
+          <summary>Можно ли с детьми?</summary>
+          <div class="answer">Да, детям в бане комфортно, для них можно снизить жар. Для маленьких гостей — отдельный тазик и бережный режим.</div>
+        </details>
+        <details class="reveal">
+          <summary>Нужна ли предоплата?</summary>
+          <div class="answer">Для брони — нет. Оплата после программы на месте. Для VIP-церемонии предоплата 20% — чтобы подготовить чай и ужин.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS + BOOKING -->
+  <section id="contacts" class="contact" aria-labelledby="contacts-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Контакты и запись</span>
+        <h2 id="contacts-title">Запишитесь в баню</h2>
+        <p>Оставьте заявку — перезвоним и подтвердим дату и время. Или свяжитесь с нами напрямую.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info reveal">
+          <h3>Связаться напрямую</h3>
+          <div class="contact-line">
+            <span class="ic">📞</span>
+            <span>*</span>
+          </div>
+          <div class="contact-line">
+            <span class="ic">📍</span>
+            <span>берег реки Катунь<small>точную точку сбора пришлём при подтверждении брони</small></span>
+          </div>
+          <div class="contact-line">
+            <span class="ic">🕘</span>
+            <span>Ежедневно <strong>9:00 – 23:00</strong><small>последний заход — за 4 часа до закрытия</small></span>
+          </div>
+        </div>
+
+        <form class="booking-form reveal" id="booking" method="POST" novalidate>
+          <h3>Форма записи</h3>
+          <p class="form-sub">Выберите программу и удобное время — мы подтвердим запись.</p>
+
+          <input type="checkbox" name="botcheck" class="botcheck" id="f-botcheck" tabindex="-1" autocomplete="off" aria-label="Не заполняйте это поле">
+          <label class="botcheck" for="f-botcheck" aria-hidden="true">Оставьте это поле пустым</label>
+
+          <div class="field">
+            <label for="f-name">Ваше имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+            <div class="error-msg">Пожалуйста, укажите имя.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+            <div class="error-msg">Укажите телефон в формате +7 (999) 123-45-67.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-tour">Программа</label>
+            <select id="f-tour" name="tour">
+              <option value="">Выберите программу</option>
+              <option value="Классика — 2 часа">Классика — 2 часа</option>
+              <option value="С чаном — 3 часа">С чаном — 3 часа</option>
+              <option value="VIP-церемония — 4 часа">VIP-церемония — 4 часа</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Дата</label>
+              <input id="f-date" name="date" type="date" required>
+              <div class="error-msg">Выберите дату.</div>
+            </div>
+            <div class="field">
+              <label for="f-time">Время</label>
+              <select id="f-time" name="time" required>
+                <option value="">Выберите слот</option>
+                <option value="09:00">09:00</option>
+                <option value="11:00">11:00</option>
+                <option value="13:00">13:00</option>
+                <option value="15:00">15:00</option>
+                <option value="17:00">17:00</option>
+                <option value="19:00">19:00 — закат</option>
+                <option value="21:00">21:00</option>
+              </select>
+              <div class="error-msg">Выберите время.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-guests">Сколько вас будет</label>
+            <select id="f-guests" name="guests" required>
+              <option value="">Выберите</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+            <div class="error-msg">Укажите, сколько вас будет.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-message">Комментарий <span style="opacity:.6; font-weight:400;">(необязательно)</span></label>
+            <textarea id="f-message" name="message" placeholder="Например: хотим чан на закате, с детьми"></textarea>
+          </div>
+
+          <p class="form-footnote">Отправляя заявку, вы соглашаетесь на обработку персональных данных.</p>
+
+          <div class="submit-row">
+            <button class="btn" type="submit">Отправить заявку</button>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="brand">
+      <svg width="22" height="22" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 3C11 3 5 9 5 18v7c0 6 5 10 15 10s15-4 15-10v-7C35 9 29 3 20 3Z" fill="#6b3a1f" stroke="#ff9d45" stroke-width="2"/>
+        <circle cx="20" cy="24" r="5" fill="#ff9d45"/>
+      </svg>
+      Жар-Пар
+    </span>
+    <span>© 2026 Жар-Пар — баня на дровах. Республика Алтай.</span>
+    <span>Сделано с любовью к пару</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Його-центр — студия йоги и фитнеса, онлайн-запись на занятия</title>
+<meta name="description" content="Студия йоги и фитнеса «Його-центр»: йога, стретчинг, пилатес, силовые тренировки. Онлайн-запись на занятия, расписание, тренеры. Первое занятие — бесплатно.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="На главную">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="16" fill="#0f3b2e" stroke="#6fd3a8" stroke-width="2"/>
+        <path d="M20 12c4 3 4 5 0 8-4-3-4-5 0-8Zm0 8c4 3 4 5 0 8-4-3-4-5 0-8Z" fill="#6fd3a8"/>
+        <circle cx="20" cy="20" r="2" fill="#d8ffe9"/>
+      </svg>
+      Його-центр
+    </a>
+    <nav aria-label="Основное меню">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#classes">Занятия</a></li>
+        <li><a href="#timetable">Расписание</a></li>
+        <li><a href="#prices">Абонементы</a></li>
+        <li><a href="#trainers">Тренеры</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <a class="btn nav-cta" href="#booking">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero hero-yoga" aria-label="Главный экран">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div>
+        <span class="hero-tag">🧘 Йога · стретчинг · силовые · пилатес</span>
+        <h1>Студия йоги и фитнеса <span class="accent-word">Його-центр</span></h1>
+        <p class="hero-sub">Приходите на бесплатное пробное занятие и решите сами. У нас небольшие группы, внимательные тренеры и расписание на весь день — найдите свой час для практики.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#booking">Записаться бесплатно</a>
+          <a class="btn btn-outline" href="#timetable">Смотреть расписание</a>
+        </div>
+        <p class="hero-note">Первое занятие — <strong>бесплатно</strong> · группы до <strong>10 человек</strong> · коврики в студии</p>
+        <div class="stat-strip">
+          <div class="stat"><b>25+</b><span>занятий в неделю</span></div>
+          <div class="stat"><b>8</b><span>тренеров-профессионалов</span></div>
+          <div class="stat"><b>500</b><span>выпускников курсов</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section id="classes" aria-labelledby="classes-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Направления</span>
+        <h2 id="classes-title">Чем можно заниматься</h2>
+        <p>Выберите формат по душе — от расслабляющей хатхи до интенсивной силовой тренировки. Занятия для любого уровня.</p>
+      </div>
+      <div class="route-grid">
+        <article class="route-card reveal">
+          <div class="badge">Хатха</div>
+          <div>
+            <h3>Йога для начинающих</h3>
+            <p>Мягкая практика: базовые асаны, дыхание и расслабление. Идеально, если никогда не пробовали.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Виньяса</div>
+          <div>
+            <h3>Динамическая йога</h3>
+            <p>Поток асан, связанных дыханием. Разгонит кровь, добавит энергию и гибкость.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Стретчинг</div>
+          <div>
+            <h3>Растяжка</h3>
+            <p>Упражнения на гибкость и снятие зажимов. Отлично после офиса или силовых.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Силовой</div>
+          <div>
+            <h3>Фитнес и функционалка</h3>
+            <p>Тренировка с собственным весом и лёгким инвентарём: сила, выносливость, тонус.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Пилатес</div>
+          <div>
+            <h3>Пилатес</h3>
+            <p>Плавные движения на баланс и осанку. Деликатно укрепляет глубокие мышцы.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Медитация</div>
+          <div>
+            <h3>Дыхание и медитация</h3>
+            <p>Восстановление нервной системы, концентрация и спокойный сон.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section id="timetable" class="prices" aria-labelledby="timetable-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Расписание</span>
+        <h2 id="timetable-title">Занятия на эту неделю</h2>
+        <p>Кликните на удобное время, чтобы записаться. Занятые слоты закрываются автоматически.</p>
+      </div>
+      <div class="timetable" id="timetableBox">
+        <p class="muted">Загружаем расписание…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices" aria-labelledby="prices-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Абонементы</span>
+        <h2 id="prices-title">Цены</h2>
+        <p>Абонементы не «сгорают» быстро: заморозка до 2 недель бесплатно. Все цены за одно занятие уже внутри.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card reveal">
+          <div class="tour-name">Разовая</div>
+          <h3>1 занятие</h3>
+          <p class="desc">Для гостей и тех, кто хочет попробовать без обязательств. Пробное первое — бесплатно.</p>
+          <div class="price">600 ₽ <small>за занятие</small></div>
+          <p class="tour-avail" data-avail="Разовая — 1 занятие"></p>
+          <ul>
+            <li>Любое направление</li>
+            <li>Коврик и душ</li>
+            <li>Действует 1 месяц</li>
+          </ul>
+          <a class="btn btn-outline" href="#booking" data-tour="Разовая" data-duration="1 занятие">Записаться</a>
+        </article>
+        <article class="price-card featured reveal">
+          <div class="tour-name">Базовый</div>
+          <h3>8 занятий</h3>
+          <p class="desc">Самый популярный абонемент: два месяца регулярной практики с выгодой 25%.</p>
+          <div class="price">3 600 ₽ <small>4 800 ₽ · выгода 25%</small></div>
+          <p class="tour-avail" data-avail="Базовый — 8 занятий"></p>
+          <ul>
+            <li>Все направления</li>
+            <li>Заморозка 2 недели</li>
+            <li>Действует 2 месяца</li>
+          </ul>
+          <a class="btn" href="#booking" data-tour="Базовый" data-duration="8 занятий">Записаться</a>
+        </article>
+        <article class="price-card reveal">
+          <div class="tour-name">Безлимит</div>
+          <h3>1 месяц</h3>
+          <p class="desc">Ходите сколько хотите — хоть каждый день. Максимум практики по лучшей цене.</p>
+          <div class="price">5 500 ₽ <small>за месяц</small></div>
+          <p class="tour-avail" data-avail="Безлимит — 1 месяц"></p>
+          <ul>
+            <li>Неограниченно занятий</li>
+            <li>Заморозка 2 недели</li>
+            <li>Действует 1 месяц</li>
+          </ul>
+          <a class="btn btn-outline" href="#booking" data-tour="Безлимит" data-duration="1 месяц">Записаться</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+  <section id="trainers" class="prices" aria-labelledby="trainers-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Тренеры</span>
+        <h2 id="trainers-title">Кто будет с вами практиковать</h2>
+        <p>Сертифицированные инструкторы с опытом преподавания — и душевным подходом к каждому.</p>
+      </div>
+      <div class="route-grid">
+        <article class="route-card reveal">
+          <div class="badge">Йога</div>
+          <div>
+            <h3>Анна Соколова</h3>
+            <p>Сертификат RYT-200, хатха и виньяса, преподаёт 8 лет. Любит — «новичков и тишину».</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Стретчинг</div>
+          <div>
+            <h3>Мария Новикова</h3>
+            <p>Стретчинг и пилатес, восстановление после травм. Индивидуальные программы.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Силовой</div>
+          <div>
+            <h3>Денис Королёв</h3>
+            <p>Функциональные тренировки, работа с весом, подготовка к соревнованиям.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <div class="badge">Медитация</div>
+          <div>
+            <h3>Ольга Громова</h3>
+            <p>Дыхательные практики, медитация и работа со стрессом. 10 лет личной практики.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="prices" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Отзывы</span>
+        <h2 id="reviews-title">Что говорят ученики</h2>
+        <p>Реальные истории тех, кто уже ходит в «Прану». Занимались? Оставьте отзыв — опубликуем после проверки.</p>
+      </div>
+
+      <div class="reviews-carousel reveal" id="reviewsCarousel">
+        <div class="reviews-track" id="reviewsTrack">
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-name">Елена</span>
+              <span class="review-route">Хатха — йога для начинающих</span>
+            </div>
+            <p class="review-text">Пришла с нуля, боялась, что не получится. Анна всё показывает так спокойно — теперь хожу 3 раза в неделю!</p>
+          </article>
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-name">Сергей</span>
+              <span class="review-route">Силовой — функционалка</span>
+            </div>
+            <p class="review-text">Наконец-то нагрузка, которая не убивает, а даёт энергию. За полгода — минус 8 кг и спина больше не болит.</p>
+          </article>
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-name">Марина</span>
+              <span class="review-route">Стретчинг</span>
+            </div>
+            <p class="review-text">После работы прихожу на растяжку — как будто заново родилась. Тёплая атмосфера, внимательные девочки-тренеры.</p>
+          </article>
+        </div>
+        <button class="carousel-btn carousel-prev" id="reviewsPrev" type="button" aria-label="Предыдущий отзыв">←</button>
+        <button class="carousel-btn carousel-next" id="reviewsNext" type="button" aria-label="Следующий отзыв">→</button>
+        <div class="carousel-dots" id="reviewsDots" role="tablist" aria-label="Выбор отзыва"></div>
+      </div>
+
+      <div class="review-form-wrap reveal">
+        <h3>Оставить отзыв</h3>
+        <form class="review-form" id="reviewForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="r-name">Ваше имя</label>
+              <input id="r-name" name="name" type="text" autocomplete="name" placeholder="Как вас зовут" required>
+              <div class="error-msg">Представьтесь, пожалуйста.</div>
+            </div>
+            <div class="field">
+              <label for="r-route">Занятие</label>
+              <select id="r-route" name="route">
+                <option value="">Не выбрано</option>
+                <option value="Хатха — йога для начинающих">Хатха — йога для начинающих</option>
+                <option value="Виньяса — динамическая йога">Виньяса — динамическая йога</option>
+                <option value="Силовой — функционалка">Силовой — функционалка</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-text">Отзыв</label>
+            <textarea id="r-text" name="message" placeholder="Расскажите, как прошло занятие…" required rows="4"></textarea>
+            <div class="error-msg">Напишите пару слов.</div>
+          </div>
+          <input type="checkbox" name="botcheck" class="botcheck" id="r-botcheck" tabindex="-1" autocomplete="off" aria-label="Не заполняйте это поле">
+          <div class="submit-row">
+            <button class="btn" type="submit">Отправить отзыв</button>
+          </div>
+          <div class="form-status" id="reviewStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">Частые вопросы</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>Я никогда не занимался(ась). Подойдёт ли мне?</summary>
+          <div class="answer">Да. Есть специальное направление «для начинающих», тренер подстроит нагрузку под вас. На пробном занятии всё покажем.</div>
+        </details>
+        <details class="reveal">
+          <summary>Что взять с собой?</summary>
+          <div class="answer">Спортивную одежду и воду. Коврики, блоки, ремни и полотенца есть в студии бесплатно. Душевые — для всех.</div>
+        </details>
+        <details class="reveal">
+          <summary>Можно ли заморозить абонемент?</summary>
+          <div class="answer">Да, заморозка до 2 недель бесплатно по заявке. Отличный вариант для отпуска или болезни.</div>
+        </details>
+        <details class="reveal">
+          <summary>Как проходит оплата?</summary>
+          <div class="answer">Наличными или переводом в студии. При покупке абонемента онлайн — по факту прихода, предоплата не нужна.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS + BOOKING -->
+  <section id="contacts" class="contact" aria-labelledby="contacts-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Контакты и запись</span>
+        <h2 id="contacts-title">Запишитесь на пробное занятие</h2>
+        <p>Свяжемся с вами, подберём удобный класс и время. Пробное занятие — бесплатно.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info reveal">
+          <h3>Связаться напрямую</h3>
+          <div class="contact-line">
+            <span class="ic">📞</span>
+            <span>*</span>
+          </div>
+          <div class="contact-line">
+            <span class="ic">📍</span>
+            <span>Йога-практикум</span>
+          </div>
+          <div class="contact-line">
+            <span class="ic">🕘</span>
+            <span>Ежедневно <strong>7:00 – 22:00</strong><small>первое занятие в 7 утра, последнее в 21:00</small></span>
+          </div>
+        </div>
+
+        <form class="booking-form reveal" id="booking" method="POST" novalidate>
+          <h3>Форма записи</h3>
+          <p class="form-sub">Выберите направление и удобное время — мы пришлём подтверждение.</p>
+
+          <input type="checkbox" name="botcheck" class="botcheck" id="f-botcheck" tabindex="-1" autocomplete="off" aria-label="Не заполняйте это поле">
+          <label class="botcheck" for="f-botcheck" aria-hidden="true">Оставьте это поле пустым</label>
+
+          <div class="field">
+            <label for="f-name">Ваше имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+            <div class="error-msg">Пожалуйста, укажите имя.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+            <div class="error-msg">Укажите телефон в формате +7 (999) 123-45-67.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-tour">Направление</label>
+            <select id="f-tour" name="tour">
+              <option value="">Выберите направление</option>
+              <option value="Хатха — йога для начинающих">Хатха — йога для начинающих</option>
+              <option value="Виньяса — динамическая йога">Виньяса — динамическая йога</option>
+              <option value="Стретчинг">Стретчинг</option>
+              <option value="Силовой — функционалка">Силовой — функционалка</option>
+              <option value="Пилатес">Пилатес</option>
+              <option value="Медитация">Медитация</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Дата</label>
+              <input id="f-date" name="date" type="date" required>
+              <div class="error-msg">Выберите дату.</div>
+            </div>
+            <div class="field">
+              <label for="f-time">Время</label>
+              <select id="f-time" name="time" required>
+                <option value="">Выберите слот</option>
+                <option value="07:00">07:00 — утро</option>
+                <option value="09:00">09:00</option>
+                <option value="12:00">12:00</option>
+                <option value="14:00">14:00</option>
+                <option value="17:00">17:00</option>
+                <option value="19:00">19:00</option>
+                <option value="21:00">21:00 — вечер</option>
+              </select>
+              <div class="error-msg">Выберите время.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-guests">Количество человек</label>
+            <select id="f-guests" name="guests" required>
+              <option value="">Выберите</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <div class="error-msg">Укажите, сколько вас будет.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-message">Комментарий <span style="opacity:.6; font-weight:400;">(необязательно)</span></label>
+            <textarea id="f-message" name="message" placeholder="Например: совсем новичок, хочу попробовать хатху"></textarea>
+          </div>
+
+          <p class="form-footnote">Отправляя заявку, вы соглашаетесь на обработку персональных данных.</p>
+
+          <div class="submit-row">
+            <button class="btn" type="submit">Отправить заявку</button>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="brand">
+      <svg width="22" height="22" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="16" fill="#0f3b2e" stroke="#6fd3a8" stroke-width="2"/>
+        <path d="M20 12c4 3 4 5 0 8-4-3-4-5 0-8Zm0 8c4 3 4 5 0 8-4-3-4-5 0-8Z" fill="#6fd3a8"/>
+      </svg>
+      Його-центр
+    </span>
+    <span>© 2026 Його-центр — студия йоги и фитнеса.</span>
+    <span>Сделано с дыханием</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
