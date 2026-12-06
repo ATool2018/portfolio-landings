@@ -9,6 +9,7 @@ app.use(express.json({ limit: "200kb" }));
 app.use(express.urlencoded({ extended: true }));
 
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/shared", express.static(path.join(__dirname, "..", "shared")));
 app.use("/banya", express.static(path.join(__dirname, "..", "banya")));
 app.use("/yoga", express.static(path.join(__dirname, "..", "yoga")));
 

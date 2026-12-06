@@ -1,69 +1,19 @@
 (function () {
   "use strict";
 
-  var header = document.getElementById("header");
-  var menuToggle = document.getElementById("menuToggle");
-  var navLinks = document.getElementById("navLinks");
-
-  function onScroll() {
-    header.classList.toggle("scrolled", window.scrollY > 20);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  if (menuToggle) {
-    menuToggle.addEventListener("click", function () {
-      var open = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      menuToggle.textContent = open ? "✕" : "☰";
-    });
-  }
-  if (navLinks) {
-    navLinks.addEventListener("click", function (event) {
-      if (event.target.tagName === "A") {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      }
-    });
-  }
-
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("visible"); });
-  }
-
-  (function () {
-    var toTop = document.getElementById("toTop");
-    if (!toTop) return;
-    window.addEventListener("scroll", function () {
-      toTop.classList.toggle("show", window.scrollY > 400);
-    }, { passive: true });
-    toTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  })();
-
+  var SITE = "banya";
   var SLOTS = ["09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"];
 
-  function api(url, opts) {
-    return fetch(url, opts).then(function (res) {
-      return res.json().catch(function () { return {}; });
-    });
-  }
+  // ── Общее: шапка, reveal, кнопка «наверх» ────────────────────
+  MT.ready(function () {
+    MT.header();
+    MT.reveal();
+    MT.toTop();
+  });
 
+  // ── Отзывы ───────────────────────────────────────────────────
   function loadReviews() {
-    api("/api/site?site=banya").then(function (data) {
+    MT.api("/api/site?site=" + SITE).then(function (data) {
       var reviews = (data && data.reviews) || [];
       var track = document.getElementById("reviewsTrack");
       if (!track || reviews.length === 0) return;
@@ -90,77 +40,14 @@
         card.appendChild(text);
         track.appendChild(card);
       });
-      initCarousel();
+      MT.carousel(track);
     });
   }
 
-  function initCarousel() {
-    var track = document.getElementById("reviewsTrack");
-    var prevBtn = document.getElementById("reviewsPrev");
-    var nextBtn = document.getElementById("reviewsNext");
-    var dotsWrap = document.getElementById("reviewsDots");
-    if (!track || track.children.length === 0) return;
-
-    var slides = Array.prototype.slice.call(track.children);
-    var index = 0;
-    var timer = null;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var INTERVAL = 5000;
-    var paused = false;
-
-    function show(i) {
-      index = (i + slides.length) % slides.length;
-      slides.forEach(function (slide, n) {
-        slide.style.display = n === index ? "block" : "none";
-      });
-      if (dotsWrap) {
-        var dots = dotsWrap.querySelectorAll("button");
-        dots.forEach(function (d, n) {
-          d.classList.toggle("active", n === index);
-          d.setAttribute("aria-selected", n === index ? "true" : "false");
-        });
-      }
-    }
-    function buildDots() {
-      if (!dotsWrap) return;
-      dotsWrap.innerHTML = "";
-      slides.forEach(function (_, n) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-label", "Отзыв " + (n + 1));
-        btn.setAttribute("aria-selected", n === 0 ? "true" : "false");
-        btn.addEventListener("click", function () { show(n); start(); });
-        dotsWrap.appendChild(btn);
-      });
-      show(0);
-    }
-    function next() { show(index + 1); }
-    function prev() { show(index - 1); }
-    function start() {
-      if (reduceMotion || slides.length < 2) return;
-      stop();
-      timer = setInterval(function () { if (!paused) next(); }, INTERVAL);
-    }
-    function stop() {
-      if (timer) { clearInterval(timer); timer = null; }
-    }
-    if (prevBtn) prevBtn.addEventListener("click", function () { prev(); start(); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { next(); start(); });
-    var wrap = track.parentElement;
-    if (wrap && !reduceMotion) {
-      wrap.addEventListener("mouseenter", function () { paused = true; });
-      wrap.addEventListener("mouseleave", function () { paused = false; });
-      wrap.addEventListener("focusin", function () { paused = true; });
-      wrap.addEventListener("focusout", function () { paused = false; });
-    }
-    buildDots();
-    start();
-  }
-
+  // ── Слоты брони ──────────────────────────────────────────────
   var busySlots = [];
   function loadBusy() {
-    api("/api/slots?site=banya").then(function (data) {
+    MT.api("/api/slots?site=" + SITE).then(function (data) {
       busySlots = (data && data.busy) || [];
       refreshSlots();
       refreshAvailability();
@@ -175,12 +62,13 @@
     var timeSelect = document.getElementById("f-time");
     if (!dateInput || !timeSelect) return;
     var dateISO = dateInput.value;
-    var options = Array.prototype.slice.call(timeSelect.options);
-    options.forEach(function (o) {
+    Array.prototype.slice.call(timeSelect.options).forEach(function (o) {
       if (!o.value || o.value === "other") return;
       var busy = !!(dateISO && isBusy(dateISO, o.value));
       o.disabled = busy;
-      o.textContent = busy ? o.textContent.replace(/\s*\(занято\)\s*$/, "") + " (занято)" : o.textContent.replace(/\s*\(занято\)\s*$/, "");
+      o.textContent = busy
+        ? o.textContent.replace(/\s*\(занято\)\s*$/, "") + " (занято)"
+        : o.textContent.replace(/\s*\(занято\)\s*$/, "");
     });
   }
 
@@ -207,47 +95,42 @@
     });
   }
 
+  // Кнопки «Записаться» на карточках тарифов подставляют направление.
   (function () {
-    var buttons = document.querySelectorAll(".price-card a[data-tour]");
+    var buttons = MT.$$(".price-card a[data-tour]");
     var tourSelect = document.getElementById("f-tour");
-    if (!tourSelect) return;
+    if (!tourSelect || !buttons.length) return;
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var val = (btn.getAttribute("data-tour") || "") + " — " + (btn.getAttribute("data-duration") || "");
-        tourSelect.value = val;
+        tourSelect.value = (btn.getAttribute("data-tour") || "") + " — " + (btn.getAttribute("data-duration") || "");
       });
     });
   })();
 
+  // ── Форма записи ─────────────────────────────────────────────
   var form = document.getElementById("booking");
   var statusBox = document.getElementById("formStatus");
-
-  function setFieldState(input, invalid) {
-    var field = input.closest(".field");
-    if (!field) return;
-    field.classList.toggle("invalid", invalid);
-  }
 
   function validateBooking() {
     var valid = true;
     var name = form.elements.name;
-    if (!name.value.trim()) { setFieldState(name, true); valid = false; } else { setFieldState(name, false); }
+    if (!name.value.trim()) { MT.setFieldState(name, true); valid = false; } else { MT.setFieldState(name, false); }
     var phone = form.elements.phone;
     var phoneDigits = phone.value.replace(/[^\d+]/g, "");
-    if (!/^\+?\d{10,15}$/.test(phoneDigits)) { setFieldState(phone, true); valid = false; } else { setFieldState(phone, false); }
+    if (!/^\+?\d{10,15}$/.test(phoneDigits)) { MT.setFieldState(phone, true); valid = false; } else { MT.setFieldState(phone, false); }
     var date = form.elements.date;
-    if (!date.value) { setFieldState(date, true); valid = false; } else { setFieldState(date, false); }
+    if (!date.value) { MT.setFieldState(date, true); valid = false; } else { MT.setFieldState(date, false); }
     var time = form.elements.time;
-    if (!time.value) { setFieldState(time, true); valid = false; } else { setFieldState(time, false); }
+    if (!time.value) { MT.setFieldState(time, true); valid = false; } else { MT.setFieldState(time, false); }
     var guests = form.elements.guests;
-    if (!guests.value) { setFieldState(guests, true); valid = false; } else { setFieldState(guests, false); }
+    if (!guests.value) { MT.setFieldState(guests, true); valid = false; } else { MT.setFieldState(guests, false); }
     return valid;
   }
 
   if (form) {
     ["name", "phone", "date", "time", "guests"].forEach(function (n) {
       var el = form.elements[n];
-      if (el) el.addEventListener("input", function () { setFieldState(el, false); });
+      if (el) el.addEventListener("input", function () { MT.setFieldState(el, false); });
     });
 
     var dateInput = form.elements.date;
@@ -262,7 +145,7 @@
       if (form.elements.botcheck && form.elements.botcheck.checked) return;
 
       var payload = {
-        site: "banya",
+        site: SITE,
         name: form.elements.name.value.trim(),
         phone: form.elements.phone.value.trim(),
         date: form.elements.date.value,
@@ -283,7 +166,7 @@
       var originalText = submitBtn.textContent;
       submitBtn.textContent = "Отправляем…";
 
-      api("/api/bookings", {
+      MT.api("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -291,12 +174,12 @@
         .then(function (data) {
           statusBox.className = "form-status ok";
           if (data && data.ok) {
-            statusBox.innerHTML = "Спасибо, " + escapeHtml(payload.name) + "! Заявка отправлена. Мы свяжемся с вами для подтверждения.";
+            statusBox.innerHTML = "Спасибо, " + MT.escapeHtml(payload.name) + "! Заявка отправлена. Мы свяжемся с вами для подтверждения.";
             form.reset();
             refreshSlots();
             loadBusy();
           } else {
-            statusBox.innerHTML = escapeHtml((data && data.error) || "Не удалось отправить заявку. Попробуйте ещё раз.");
+            statusBox.innerHTML = MT.escapeHtml((data && data.error) || "Не удалось отправить заявку. Попробуйте ещё раз.");
           }
         })
         .catch(function () {
@@ -310,14 +193,9 @@
     });
   }
 
+  // ── Форма отзыва ─────────────────────────────────────────────
   var reviewForm = document.getElementById("reviewForm");
   var reviewStatus = document.getElementById("reviewStatus");
-
-  function setReviewFieldState(input, invalid) {
-    var field = input.closest(".field");
-    if (!field) return;
-    field.classList.toggle("invalid", invalid);
-  }
 
   if (reviewForm && reviewStatus) {
     reviewForm.addEventListener("submit", function (event) {
@@ -328,13 +206,13 @@
       var valid = true;
       var nameEl = reviewForm.elements.name;
       var msgEl = reviewForm.elements.message;
-      if (!nameEl.value.trim()) { setReviewFieldState(nameEl, true); valid = false; } else { setReviewFieldState(nameEl, false); }
-      if (!msgEl.value.trim()) { setReviewFieldState(msgEl, true); valid = false; } else { setReviewFieldState(msgEl, false); }
+      if (!nameEl.value.trim()) { MT.setFieldState(nameEl, true); valid = false; } else { MT.setFieldState(nameEl, false); }
+      if (!msgEl.value.trim()) { MT.setFieldState(msgEl, true); valid = false; } else { MT.setFieldState(msgEl, false); }
       if (!valid) return;
       if (reviewForm.elements.botcheck && reviewForm.elements.botcheck.checked) return;
 
       var payload = {
-        site: "banya",
+        site: SITE,
         name: nameEl.value.trim(),
         route: reviewForm.elements.route ? reviewForm.elements.route.value : "",
         message: msgEl.value.trim()
@@ -345,7 +223,7 @@
       var originalText = submitBtn.textContent;
       submitBtn.textContent = "Отправляем…";
 
-      api("/api/reviews", {
+      MT.api("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -356,7 +234,7 @@
             reviewStatus.innerHTML = "Спасибо за отзыв! Он появится на сайте после проверки.";
             reviewForm.reset();
           } else {
-            reviewStatus.innerHTML = escapeHtml((data && data.error) || "Не удалось отправить отзыв. Попробуйте ещё раз.");
+            reviewStatus.innerHTML = MT.escapeHtml((data && data.error) || "Не удалось отправить отзыв. Попробуйте ещё раз.");
           }
         })
         .catch(function () {
@@ -368,12 +246,6 @@
           submitBtn.textContent = originalText;
         });
     });
-  }
-
-  function escapeHtml(str) {
-    var div = document.createElement("div");
-    div.textContent = String(str == null ? "" : str);
-    return div.innerHTML;
   }
 
   loadReviews();
