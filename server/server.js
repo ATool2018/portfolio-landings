@@ -12,6 +12,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/shared", express.static(path.join(__dirname, "..", "shared")));
 app.use("/banya", express.static(path.join(__dirname, "..", "banya")));
 app.use("/yoga", express.static(path.join(__dirname, "..", "yoga")));
+app.use("/katun", express.static(path.join(__dirname, "..", "katun")));
 
 function validSite(site) {
   return SITES.indexOf(site) !== -1;
@@ -30,6 +31,10 @@ app.get("/api/site", (req, res) => {
   if (site === "yoga") {
     out.timetable = settingsOf("timetable", {});
   }
+  if (site === "katun") {
+    out.stays = settingsOf("katun_stays", {});
+    out.extras = settingsOf("katun_extras", {});
+  }
   res.json(out);
 });
 
@@ -46,10 +51,31 @@ app.get("/api/slots", (req, res) => {
 });
 
 app.post("/api/bookings", (req, res) => {
-  const { site, name, phone, date, time, tour = "", guests = 1, comment = "" } = req.body || {};
+  const {
+    site, name, phone,
+    date, time, tour = "", guests = 1, comment = "",
+    house, checkin, checkout, extras
+  } = req.body || {};
   if (!validSite(site)) {
     return res.status(400).json({ ok: false, error: "Неизвестный сайт (site)" });
   }
+
+  // Для katun: бронь проживания по датам (домик/заезд/выезд/услуги).
+  if (site === "katun") {
+    if (!name || !phone || !house || !checkin) {
+      return res.status(400).json({ ok: false, error: "Заполните имя, телефон, домик и дату заезда" });
+    }
+    const commentParts = [];
+    if (checkout) commentParts.push("Выезд: " + checkout);
+    if (Array.isArray(extras) && extras.length) commentParts.push("Услуги: " + extras.join(", "));
+    if (comment) commentParts.push(comment);
+    const info = db
+      .prepare("INSERT INTO bookings (site, name, phone, date, time, tour, guests, comment) VALUES (?,?,?,?,?,?,?,?)")
+      .run(site, name.trim(), phone.trim(), checkin || "", house, "", guests || 1, commentParts.join("; "));
+    console.log(`[${site}] Новая бронь проживания #${info.lastInsertRowid}: ${house}, заезд ${checkin}, ${guests} чел. — ${name}`);
+    return res.json({ ok: true, id: Number(info.lastInsertRowid) });
+  }
+
   if (!name || !phone || !date || !time) {
     return res.status(400).json({ ok: false, error: "Заполните имя, телефон, дату и время" });
   }
