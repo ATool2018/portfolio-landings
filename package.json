@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-landings",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Лендинги для портфолио: баня «Жар-Пар», йога «Його-центр», отдых «Верховье Катуни» + общий бэкенд",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
