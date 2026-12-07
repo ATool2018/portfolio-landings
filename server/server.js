@@ -1,10 +1,12 @@
 const express = require("express");
+const compression = require("compression");
 const path = require("node:path");
 const { db, SITES, settingsOf } = require("./db");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(compression());
 app.use(express.json({ limit: "200kb" }));
 app.use(express.urlencoded({ extended: true }));
 
